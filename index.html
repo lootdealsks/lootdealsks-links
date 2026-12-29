@@ -24,7 +24,7 @@ h1{font-size:26px;margin-top:14px;letter-spacing:2px;text-transform:uppercase;fo
 .ig{display:inline-block;margin-top:14px;background:var(--tx);color:var(--bg);font-weight:700;font-size:14px;padding:10px 22px;border-radius:999px}
 .search{width:100%;padding:13px 16px;font-size:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--tx);outline:none;margin:6px 0 16px}
 .search:focus{border-color:var(--tx)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
 .reel{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:block}
 .reel img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#ddd}
 .reel .b{padding:12px}
@@ -68,6 +68,13 @@ h1{font-size:26px;margin-top:14px;letter-spacing:2px;text-transform:uppercase;fo
 .herozone .czimg{flex-basis:38%}
 .herozone .czimg img{max-height:320px}
 .herozone h2{font-size:24px}
+.reel{display:flex;align-items:stretch}
+.reel .rcover{flex:0 0 34%;max-width:190px}
+.reel .rcover img{width:100%;height:100%;aspect-ratio:9/13;object-fit:cover;display:block}
+.reel .b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px}
+.reel .b h2{font-size:20px;line-height:1.3}
+.herozone .czimg{flex-basis:34%;max-width:220px}
+.herozone .czimg img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:top}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
 .tile .ph{position:relative;background:#eee;display:block;cursor:pointer}
@@ -117,8 +124,12 @@ function home(q){
     return hay.indexOf(q)>-1;
   });
   var cards=list.map(function(r){
-    return '<a class="reel" href="#'+esc(r.id)+'">'+coverZone(r)
-      +'<div class="b"><span class="count">'+r.products.length+' product links</span></div></a>';
+    return '<a class="reel" href="#'+esc(r.id)+'">'
+      +(r.cover?'<div class="rcover"><img loading="lazy" src="'+esc(coverSrc(r))+'" alt=""></div>':'')
+      +'<div class="b"><div class="bstore" style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--mut)">'+esc(r.store)+'</div>'
+      +'<h2>'+esc(r.title)+'</h2>'
+      +(r.date?'<div class="date">'+esc(r.date)+'</div>':'')
+      +'<div><span class="count">'+r.products.length+' product links</span></div></div></a>';
   }).join('');
   app.innerHTML=
      '<header><div class="logo">'+(S.profilePic?'<img src="'+esc(coverSrc({cover:S.profilePic}))+'" alt="'+esc(S.title)+'">':'L')+'</div><h1>'+esc(S.title)+'</h1>'
@@ -141,7 +152,7 @@ function prodImg(r,p,i){
 }
 
 function banner(r,big){
-  var img=S.heroImage?coverSrc({cover:S.heroImage}):'';
+  var img=r.cover?coverSrc(r):(S.heroImage?coverSrc({cover:S.heroImage}):'');
   return '<div class="banner"><div class="bimg">'
     +(img?'<img src="'+esc(img)+'" alt="">':'')+'</div>'
     +'<div class="btxt"><div class="bstore">'+esc(r.store)+'</div>'
@@ -158,7 +169,7 @@ function thumbStrip(r){
 }
 
 function coverZone(r,hero){
-  var img=S.heroImage?coverSrc({cover:S.heroImage}):'';
+  var img=r.cover?coverSrc(r):(S.heroImage?coverSrc({cover:S.heroImage}):'');
   return '<div class="coverzone'+(hero?' herozone':'')+'"><div class="czimg">'
     +(img?'<img src="'+esc(img)+'" alt="">':'')+'</div>'
     +'<div class="cztxt"><div class="bstore">'+esc(r.store)+'</div>'
