@@ -29,9 +29,9 @@ window.SITE = {
       id: "westside-sale-under-999",          // becomes the link: yoursite/#westside-sale-under-999
       title: "Westside Sale — Under ₹999",
       store: "Westside",
-      date: "29 Dec 2026",
+      date: "28 Dec 2026",
       cover: "covers/westside.jpg",           // upload cover images into the covers/ folder
-      reelUrl: "",                            // paste the Instagram reel link here after posting
+      reelUrl: "https://www.instagram.com/reel/DhgZ0FIil4Y/",
       coupon: "",                             // e.g. "EXTRA10" — leave empty if none
       products: [
         { name: "Off-White Linen Shirt",        price: "₹999", url: "https://www.westside.com/products/ascot-off-white-pinstriped-relaxed-fit-linen-shirt-301074076" },
@@ -50,9 +50,9 @@ window.SITE = {
       id: "zara-year-end-sale",
       title: "Zara Year End Sale — 10 Deals",
       store: "Zara",
-      date: "26 Dec 2026",
+      date: "25 Dec 2026",
       cover: "covers/zara.jpg",
-      reelUrl: "",
+      reelUrl: "https://www.instagram.com/reel/DhYyc61vXch/",
       coupon: "",
       products: [
         { name: "Striped Linen Shirt",          price: "₹2,150", url: "https://www.zara.com/in/en/100-linen-regular-fit-shirt-p02610303.html" },
