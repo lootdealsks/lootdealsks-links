@@ -26,6 +26,27 @@ window.SITE = {
 
   reels: [
     {
+      id: "westside-jeans-under-999",
+      title: "Westside Sale — Jeans Under ₹999",
+      store: "Westside",
+      date: "30 Dec 2026",
+      cover: "covers/westside-jeans.jpg",
+      reelUrl: "",
+      coupon: "",
+      products: [
+        { name: "Dark Brown Barrel Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-dark-brown-solid-barrel-fit-mid-rise-jeans-301078091?Color=Brown" },
+        { name: "Light Blue Barrel Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-light-blue-mid-wash-barrel-fit-mid-rise-jeans-301078092?Color=Blue" },
+        { name: "Grey Barrel Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-grey-wash-mid-waist-barrel-fit-jeans-301064458?Color=Grey" },
+        { name: "Blue Baggy Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-blue-mid-wash-baggy-fit-mid-rise-jeans-301075047?Color=Blue" },
+        { name: "Black Barrel Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-black-barrel-fit-mid-rise-jeans-301078093?Color=Black" },
+        { name: "Off-White Barrel Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-off-white-wash-mid-waist-barrel-fit-jeans-301064459?Color=White" },
+        { name: "Dark Blue Faded Relaxed Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-dark-blue-faded-relaxed-fit-mid-rise-jeans-301087649?Color=Blue" },
+        { name: "Blue Cargo Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-blue-wash-mid-waist-relaxed-fit-jeans-301070327?Color=Blue" },
+        { name: "Blue Barrel Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-blue-washed-barrel-fit-mid-rise-jeans-301082989?Color=Blue" },
+        { name: "Blue Loose Fit Jeans", price: "₹999", url: "https://www.westside.com/products/nuon-blue-wash-mid-waist-loose-fit-jeans-301066261?Color=Blue" }
+      ]
+    },
+    {
       id: "westside-sale-under-999",          // becomes the link: yoursite/#westside-sale-under-999
       title: "Westside Sale — Under ₹999",
       store: "Westside",
