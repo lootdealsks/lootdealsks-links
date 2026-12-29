@@ -5,54 +5,65 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loot Deals KS — Reel Product Links</title>
 <meta name="description" content="Every reel, every product link — Loot Deals KS.">
-<meta name="theme-color" content="#e4002b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e4002b'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>L</text></svg>">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111111'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>L</text></svg>">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--bg:#fafafa;--card:#fff;--tx:#141414;--mut:#6b6b6b;--line:#e8e8e8;--red:#e4002b}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0d0d;--card:#1a1a1a;--tx:#f2f2f2;--mut:#9a9a9a;--line:#2a2a2a}}
+:root{--bg:#fafafa;--card:#fff;--tx:#141414;--mut:#6b6b6b;--line:#e8e8e8;--red:#111111}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--card:#161616;--tx:#f5f5f5;--mut:#a3a3a3;--line:#2b2b2b;--red:#f5f5f5}}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 header{text-align:center;padding:14px 0 18px}
-.logo{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--red);color:#fff;font-size:36px;font-weight:800;overflow:hidden;border:3px solid var(--red);padding:2px}
+.logo{display:inline-grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#111;color:#fff;font-size:36px;font-weight:800;overflow:hidden;border:2px solid var(--tx);padding:2px}
 .logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .date{font-weight:700;font-size:13px;margin-top:6px}
 .datepill{display:inline-block;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-top:10px}
-h1{font-size:26px;margin-top:12px;letter-spacing:-.5px}
-.tag{color:var(--mut);font-size:14px;margin-top:4px}
+h1{font-size:26px;margin-top:14px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+.tag{color:var(--mut);font-size:12.5px;margin-top:6px;letter-spacing:1.6px;text-transform:uppercase}
 .ig{display:inline-block;margin-top:14px;background:var(--tx);color:var(--bg);font-weight:700;font-size:14px;padding:10px 22px;border-radius:999px}
 .search{width:100%;padding:13px 16px;font-size:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--tx);outline:none;margin:6px 0 16px}
-.search:focus{border-color:var(--red)}
+.search:focus{border-color:var(--tx)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.reel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:block}
+.reel{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:block}
 .reel img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#ddd}
 .reel .b{padding:12px}
 .reel h2{font-size:15px;line-height:1.3}
 .meta{color:var(--mut);font-size:12.5px;margin-top:5px}
-.count{display:inline-block;margin-top:9px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.count{display:inline-block;margin-top:9px;background:var(--tx);color:var(--bg);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:2px}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
 .back{font-weight:700;font-size:15px;display:inline-block;margin-bottom:14px}
-.hero{width:100%;max-height:420px;object-fit:cover;object-position:top;border-radius:20px;display:block}
+.hero{width:100%;max-height:420px;object-fit:cover;object-position:top;border-radius:4px;display:block;filter:grayscale(15%)}
 .dtitle{font-size:23px;margin:16px 0 4px;letter-spacing:-.4px}
 .actions{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
 .btn{flex:1;min-width:140px;text-align:center;font-weight:700;font-size:15px;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--tx)}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.coupon{margin:14px 0 4px;border:1.5px dashed var(--red);color:var(--red);font-weight:800;text-align:center;padding:12px;border-radius:14px;cursor:pointer;background:var(--card);width:100%;font-size:16px}
+.btn.red{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.coupon{margin:14px 0 4px;border:1.5px dashed var(--tx);color:var(--tx);font-weight:800;text-align:center;padding:12px;border-radius:14px;cursor:pointer;background:var(--card);width:100%;font-size:16px}
 .prod{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:10px}
 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
 .pinfo{flex:1;min-width:0}
 .pname{font-weight:600;font-size:15px;line-height:1.3}
 .pprice{color:var(--red);font-weight:800;font-size:15px;margin-top:2px}
 .shop{flex:none;background:var(--tx);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.tile .ph{position:relative;background:#eee}
+.tile img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.tile .tnum{position:absolute;top:8px;left:8px;background:#111;color:#fff;font-size:12px;font-weight:800;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.tile .tb{padding:11px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.tile .pname{font-size:13.5px}
+.tile .pprice{color:var(--tx);font-size:15px}
+.tile .shop{margin-top:auto;text-align:center;border-radius:2px;padding:10px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.tile.locked img{filter:grayscale(1) blur(3px)}
+.tile .lock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
 .note{color:var(--mut);font-size:12.5px;text-align:center;margin-top:22px;line-height:1.5}
-.more{width:100%;margin-top:16px;background:var(--red);color:#fff;border:0;font-weight:800;font-size:16px;padding:16px;border-radius:16px;cursor:pointer}
-.gate{background:var(--card);border:1.5px solid var(--red);border-radius:18px;padding:20px 18px;margin-top:16px;text-align:center}
+.more{width:100%;margin-top:16px;background:var(--tx);color:var(--bg);border:0;font-weight:800;font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:16px;border-radius:4px;cursor:pointer}
+.gate{background:var(--card);border:1.5px solid var(--tx);border-radius:4px;padding:22px 18px;margin-top:16px;text-align:center}
 .gate h3{font-size:19px}
 .gate p{color:var(--mut);font-size:14px;margin:7px 0 15px;line-height:1.45}
 .gate input{width:100%;padding:14px 16px;font-size:16px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--tx);outline:none;text-align:center}
-.gate input:focus{border-color:var(--red)}
-.gate .err{color:var(--red);font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
+.gate input:focus{border-color:var(--tx)}
+.gate .err{color:var(--tx);text-decoration:underline;font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
 .gate small{color:var(--mut);font-size:11.5px;display:block;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#141414;color:#fff;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;transition:transform .25s;z-index:9}
 .toast.on{transform:translate(-50%,0)}
@@ -62,6 +73,7 @@ h1{font-size:26px;margin-top:12px;letter-spacing:-.5px}
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast">Link copied</div>
 <script src="covers.js"></script>
+<script src="products.js"></script>
 <script src="data.js"></script>
 <script>
 var S=window.SITE,app=document.getElementById('app');
@@ -96,11 +108,27 @@ function home(q){
   inp.addEventListener('input',function(){var v=inp.value,pos=inp.selectionStart;home(v);var n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)});
 }
 
-function prodRow(p,i){
-  return '<div class="prod"><div class="num">'+(i+1)+'</div>'
-    +'<div class="pinfo"><div class="pname">'+esc(p.name)+'</div>'
-    +(p.price?'<div class="pprice">'+esc(p.price)+'</div>':'')+'</div>'
-    +'<a class="shop" href="'+esc(p.url)+'" target="_blank" rel="noopener">Shop</a></div>';
+function prodImg(r,p,i){
+  if(p.image)return coverSrc({cover:p.image});
+  return (window.PRODUCT_IMAGES&&window.PRODUCT_IMAGES[r.id+'-'+(i+1)])||'';
+}
+function prodRow(r,p,i){
+  var img=prodImg(r,p,i);
+  return '<div class="tile"><div class="ph">'
+    +(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')
+    +'<div class="tnum">'+(i+1)+'</div></div>'
+    +'<div class="tb"><div class="pname">'+esc(p.name)+'</div>'
+    +(p.price?'<div class="pprice">'+esc(p.price)+'</div>':'')
+    +'<a class="shop" href="'+esc(p.url)+'" target="_blank" rel="noopener">Shop now</a></div></div>';
+}
+function lockedTile(r,p,i){
+  var img=prodImg(r,p,i);
+  return '<div class="tile locked"><div class="ph">'
+    +(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')
+    +'<div class="tnum">'+(i+1)+'</div><div class="lock">Locked</div></div>'
+    +'<div class="tb"><div class="pname">'+esc(p.name)+'</div>'
+    +(p.price?'<div class="pprice">'+esc(p.price)+'</div>':'')
+    +'</div></div>';
 }
 function unlocked(){try{return !!localStorage.getItem('ldks-email')}catch(e){return false}}
 
@@ -109,7 +137,9 @@ function detail(r){
   var free=(typeof S.freeProductCount==='number')?S.freeProductCount:3;
   var locked=r.products.length>free&&!unlocked();
   var shown=locked?r.products.slice(0,free):r.products;
-  var prods=shown.map(prodRow).join('');
+  var prods='<div class="tiles">'+shown.map(function(p,i){return prodRow(r,p,i)}).join('');
+  if(locked)prods+=r.products.slice(free).map(function(p,j){return lockedTile(r,p,free+j)}).join('');
+  prods+='</div>';
   if(locked){
     var rest=r.products.length-free;
     prods+='<button class="more" id="more">Show '+rest+' more link'+(rest>1?'s':'')+' ↓</button>'
@@ -155,7 +185,7 @@ function detail(r){
         try{localStorage.setItem('ldks-email',em)}catch(e){}
         toast('All links unlocked');
         detail(r);
-        var first=document.querySelectorAll('.prod')[free];
+        var first=document.querySelectorAll('.tile')[free];
         if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
       };
       if(S.emailEndpoint){

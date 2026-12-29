@@ -11,6 +11,7 @@ controlled entirely from GitHub.
 | `index.html` | The website itself. You normally never edit this. |
 | `data.js` | **The only file you edit** — reels, products, prices, coupons. |
 | `covers/` | Reel cover images (keep them small, ~480px wide JPG). |
+| `products.js` | Embedded product tile images for the seeded reels. For new reels, add `image: "covers/product1.jpg"` to each product in `data.js` instead. |
 
 ## Add a new reel (2 minutes, works from the GitHub phone app)
 
