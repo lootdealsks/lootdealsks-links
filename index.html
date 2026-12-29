@@ -47,7 +47,7 @@ h1{font-size:26px;margin-top:14px;letter-spacing:2px;text-transform:uppercase;fo
 .shop{flex:none;background:var(--tx);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
-.tile .ph{position:relative;background:#eee}
+.tile .ph{position:relative;background:#eee;display:block;cursor:pointer}
 .tile img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .tile .tnum{position:absolute;top:8px;left:8px;background:#111;color:#fff;font-size:12px;font-weight:800;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
 .tile .tb{padding:11px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
@@ -114,9 +114,9 @@ function prodImg(r,p,i){
 }
 function prodRow(r,p,i){
   var img=prodImg(r,p,i);
-  return '<div class="tile"><div class="ph">'
-    +(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')
-    +'<div class="tnum">'+(i+1)+'</div></div>'
+  return '<div class="tile"><a class="ph" href="'+esc(p.url)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+'">'
+    +(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name)+'">':'')
+    +'<div class="tnum">'+(i+1)+'</div></a>'
     +'<div class="tb"><div class="pname">'+esc(p.name)+'</div>'
     +(p.price?'<div class="pprice">'+esc(p.price)+'</div>':'')
     +'<a class="shop" href="'+esc(p.url)+'" target="_blank" rel="noopener">Shop now</a></div></div>';
@@ -167,6 +167,11 @@ function detail(r){
   document.getElementById('share').onclick=function(){copy(location.href,'Reel link copied')};
   var c=document.getElementById('cpn');
   if(c)c.onclick=function(){copy(r.coupon,'Coupon copied')};
+  document.querySelectorAll('.tile.locked').forEach(function(t){
+    t.style.cursor='pointer';
+    t.onclick=function(){var m=document.getElementById('more');if(m&&!m.hidden)m.click();
+      else{var g=document.getElementById('gate');if(g)g.scrollIntoView({behavior:'smooth',block:'center'})}};
+  });
   var more=document.getElementById('more');
   if(more)more.onclick=function(){
     more.hidden=true;window._gateOpened=Date.now();
