@@ -91,7 +91,7 @@ function home(q){
     +'</header>'
     +'<input class="search" id="q" type="search" placeholder="Search reels or products…" value="'+esc(q)+'">'
     +(cards?'<div class="grid">'+cards+'</div>':'<div class="empty">No reels match your search.</div>')
-    +'<p class="note">Prices and sizes can change quickly — please check on the store page before ordering.</p>';
+    +'<p class="note">Prices and sizes can change quickly — please check on the store page before ordering.<br><a href="#privacy" style="text-decoration:underline">Privacy</a></p>';
   var inp=document.getElementById('q');
   inp.addEventListener('input',function(){var v=inp.value,pos=inp.selectionStart;home(v);var n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)});
 }
@@ -117,6 +117,7 @@ function detail(r){
       +'<h3>'+esc(S.emailHeadline||'Unlock all product links')+'</h3>'
       +'<p>'+esc(S.emailText||'Enter your email to see every link from this reel.')+'</p>'
       +'<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">'
+      +'<input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
       +'<div class="err" id="emerr"></div>'
       +'<button class="more" id="unlock" style="margin-top:2px">Unlock all '+r.products.length+' links</button>'
       +'<small>No spam. Only the best deals, and you can unsubscribe anytime.</small></div>';
@@ -132,13 +133,13 @@ function detail(r){
     +'<button class="btn" id="share">Copy link to this reel</button></div>'
     +(r.coupon?'<button class="coupon" id="cpn">Coupon: '+esc(r.coupon)+' — tap to copy</button>':'')
     +prods
-    +'<p class="note">Prices and sizes can change quickly — please check on the store page before ordering.</p>';
+    +'<p class="note">Prices and sizes can change quickly — please check on the store page before ordering.<br><a href="#privacy" style="text-decoration:underline">Privacy</a></p>';
   document.getElementById('share').onclick=function(){copy(location.href,'Reel link copied')};
   var c=document.getElementById('cpn');
   if(c)c.onclick=function(){copy(r.coupon,'Coupon copied')};
   var more=document.getElementById('more');
   if(more)more.onclick=function(){
-    more.hidden=true;
+    more.hidden=true;window._gateOpened=Date.now();
     var g=document.getElementById('gate');g.hidden=false;
     g.scrollIntoView({behavior:'smooth',block:'center'});
     document.getElementById('em').focus();
@@ -160,7 +161,7 @@ function detail(r){
       if(S.emailEndpoint){
         // Form-encoded + no-cors: works with a Google Apps Script web app
         // writing into a Google Sheet (see google-apps-script.gs).
-        var body=new URLSearchParams({email:em,reel:r.id,reelTitle:r.title,source:'lootdealsks-links'});
+        var body=new URLSearchParams({email:em,reel:r.id,reelTitle:r.title,source:'lootdealsks-links',hp:document.getElementById('hp').value,elapsed:String(Date.now()-(window._gateOpened||Date.now()))});
         fetch(S.emailEndpoint,{method:'POST',mode:'no-cors',body:body})
           .then(done)
           .catch(function(){unlock.disabled=false;unlock.textContent='Unlock all '+r.products.length+' links';
@@ -178,8 +179,26 @@ function detail(r){
   window.scrollTo(0,0);
 }
 
+
+function privacy(){
+  document.title='Privacy — '+S.title;
+  app.innerHTML='<a class="back" href="#">\u2190 All reels</a>'
+    +'<h1 class="dtitle">Privacy</h1>'
+    +'<div class="meta">Last updated 30 Dec 2026</div>'
+    +'<div style="line-height:1.65;font-size:15px;margin-top:18px">'
+    +'<p><b>What we collect.</b> When you enter your email to unlock product links, we store your email address, the reel you unlocked, and the date and time.</p><br>'
+    +'<p><b>Why.</b> To show you all the links from that reel and to send you deal updates from Loot Deals KS. Nothing else.</p><br>'
+    +'<p><b>Where it is stored.</b> In a private Google Sheet controlled by Loot Deals KS. We never sell or share your email with anyone.</p><br>'
+    +'<p><b>Cookies.</b> This site uses no tracking cookies. Your email is saved only on your own phone so links stay unlocked when you return.</p><br>'
+    +'<p><b>External links.</b> Product buttons take you to the store\u2019s own website (for example Westside or Zara), which has its own privacy policy.</p><br>'
+    +'<p><b>Unsubscribe or delete your data.</b> Email <a href="mailto:contactkunalsingh.18@gmail.com" style="text-decoration:underline">contactkunalsingh.18@gmail.com</a> and we will remove your email from the list.</p>'
+    +'</div>';
+  window.scrollTo(0,0);
+}
+
 function route(){
   var id=location.hash.replace('#','');
+  if(id==='privacy'){privacy();return}
   var r=S.reels.filter(function(x){return x.id===id})[0];
   if(r)detail(r);else{document.title=S.title+' — Reel Product Links';home('')}
 }
