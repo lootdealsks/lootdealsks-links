@@ -9,6 +9,7 @@ window.SITE = {
   title: "Loot Deals KS",
   tagline: "Every reel. Every product link. One place.",
   instagram: "https://www.instagram.com/lootdealsks",
+  youtube: "https://www.youtube.com/@KunalSingh21",
   profilePic: "covers/profile.jpg",   // your Instagram DP, shown round at the top
   heroImage: "covers/kunal.webp",     // your cutout photo, left side of every reel cover
 
