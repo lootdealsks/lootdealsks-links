@@ -110,7 +110,10 @@ function home(q){
   app.innerHTML=
      '<header><div class="logo">'+(S.profilePic?'<img src="'+esc(coverSrc({cover:S.profilePic}))+'" alt="'+esc(S.title)+'">':'L')+'</div><h1>'+esc(S.title)+'</h1>'
     +'<div class="tag">'+esc(S.tagline)+'</div>'
-    +(S.instagram?'<a class="ig" href="'+esc(S.instagram)+'" target="_blank" rel="noopener">Follow on Instagram</a>':'')
+    +'<div class="socials">'
+    +(S.instagram?'<a class="ig" href="'+esc(S.instagram)+'" target="_blank" rel="noopener">Instagram</a>':'')
+    +(S.youtube?'<a class="ig" href="'+esc(S.youtube)+'" target="_blank" rel="noopener">YouTube</a>':'')
+    +'</div>'
     +'</header>'
     +'<input class="search" id="q" type="search" placeholder="Search reels or products…" value="'+esc(q)+'">'
     +(cards?cards:'<div class="empty">No reels match your search.</div>')
