@@ -58,7 +58,11 @@ h1{font-size:26px;margin-top:14px;letter-spacing:2px;text-transform:uppercase;fo
 .tile .lock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
 .note{color:var(--mut);font-size:12.5px;text-align:center;margin-top:22px;line-height:1.5}
 .more{width:100%;margin-top:16px;background:var(--tx);color:var(--bg);border:0;font-weight:800;font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:16px;border-radius:4px;cursor:pointer}
-.gate{background:var(--card);border:1.5px solid var(--tx);border-radius:4px;padding:22px 18px;margin-top:16px;text-align:center}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(608px,calc(100% - 32px));background:var(--tx);color:var(--bg);border:0;font-weight:800;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;padding:17px;border-radius:999px;cursor:pointer;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.gatewrap{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.gatewrap[hidden]{display:none}
+.gate{background:var(--card);border-top:2px solid var(--tx);border-radius:18px 18px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;width:min(640px,100%);position:relative}
+.gate .x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer;line-height:1}
 .gate h3{font-size:19px}
 .gate p{color:var(--mut);font-size:14px;margin:7px 0 15px;line-height:1.45}
 .gate input{width:100%;padding:14px 16px;font-size:16px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--tx);outline:none;text-align:center}
@@ -142,15 +146,16 @@ function detail(r){
   prods+='</div>';
   if(locked){
     var rest=r.products.length-free;
-    prods+='<button class="more" id="more">Show '+rest+' more link'+(rest>1?'s':'')+' ↓</button>'
-      +'<div class="gate" id="gate" hidden>'
+    prods+='<button class="fab" id="more">Unlock all '+r.products.length+' links</button>'
+      +'<div class="gatewrap" id="gatewrap" hidden><div class="gate" id="gate">'
+      +'<button class="x" id="gatex" aria-label="Close">&times;</button>'
       +'<h3>'+esc(S.emailHeadline||'Unlock all product links')+'</h3>'
       +'<p>'+esc(S.emailText||'Enter your email to see every link from this reel.')+'</p>'
       +'<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">'
       +'<input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
       +'<div class="err" id="emerr"></div>'
       +'<button class="more" id="unlock" style="margin-top:2px">Unlock all '+r.products.length+' links</button>'
-      +'<small>No spam. Only the best deals, and you can unsubscribe anytime.</small></div>';
+      +'<small>No spam. Only the best deals, and you can unsubscribe anytime.</small></div></div>';
   }
   app.innerHTML=
     '<a class="back" href="#">← All reels</a>'
@@ -169,16 +174,20 @@ function detail(r){
   if(c)c.onclick=function(){copy(r.coupon,'Coupon copied')};
   document.querySelectorAll('.tile.locked').forEach(function(t){
     t.style.cursor='pointer';
-    t.onclick=function(){var m=document.getElementById('more');if(m&&!m.hidden)m.click();
-      else{var g=document.getElementById('gate');if(g)g.scrollIntoView({behavior:'smooth',block:'center'})}};
+    t.onclick=function(){var m=document.getElementById('more');if(m)m.click()};
   });
   var more=document.getElementById('more');
-  if(more)more.onclick=function(){
-    more.hidden=true;window._gateOpened=Date.now();
-    var g=document.getElementById('gate');g.hidden=false;
-    g.scrollIntoView({behavior:'smooth',block:'center'});
-    document.getElementById('em').focus();
+  var openGate=function(){
+    window._gateOpened=Date.now();
+    document.getElementById('gatewrap').hidden=false;
+    setTimeout(function(){document.getElementById('em').focus()},60);
   };
+  if(more)more.onclick=openGate;
+  var gw=document.getElementById('gatewrap');
+  if(gw){
+    document.getElementById('gatex').onclick=function(){gw.hidden=true};
+    gw.addEventListener('click',function(e){if(e.target===gw)gw.hidden=true});
+  }
   var unlock=document.getElementById('unlock');
   if(unlock){
     var submit=function(){
