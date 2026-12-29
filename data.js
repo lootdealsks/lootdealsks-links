@@ -10,6 +10,7 @@ window.SITE = {
   tagline: "Every reel. Every product link. One place.",
   instagram: "https://www.instagram.com/lootdealsks",
   profilePic: "covers/profile.jpg",   // your Instagram DP, shown round at the top
+  heroImage: "covers/kunal.webp",     // your cutout photo, left side of every reel cover
 
   // Email gate: visitors see this many product links free, then
   // "Show more links" asks for their email to unlock the rest.

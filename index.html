@@ -45,6 +45,17 @@ h1{font-size:26px;margin-top:14px;letter-spacing:2px;text-transform:uppercase;fo
 .pname{font-weight:600;font-size:15px;line-height:1.3}
 .pprice{color:var(--red);font-weight:800;font-size:15px;margin-top:2px}
 .shop{flex:none;background:var(--tx);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+.banner{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.banner .bimg{flex:0 0 40%;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,var(--card),var(--line));overflow:hidden}
+.banner .bimg img{width:100%;height:100%;max-height:300px;object-fit:contain;object-position:bottom;display:block}
+.banner .btxt{flex:1;padding:20px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.banner .bstore{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.banner h2{font-size:21px;line-height:1.25;letter-spacing:.3px}
+.banner .bdate{font-weight:700;font-size:13.5px}
+.strip{display:flex;gap:6px;padding:8px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px}
+.strip img{flex:1;min-width:0;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}
+.reelblock{display:block;margin-bottom:18px}
+.reelblock .banner{border-radius:4px 4px 0 0}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
 .tile .ph{position:relative;background:#eee;display:block;cursor:pointer}
@@ -94,11 +105,7 @@ function home(q){
     return hay.indexOf(q)>-1;
   });
   var cards=list.map(function(r){
-    return '<a class="reel" href="#'+esc(r.id)+'">'
-      +(r.cover?'<img loading="lazy" src="'+esc(coverSrc(r))+'" alt="">':'')
-      +'<div class="b"><h2>'+esc(r.title)+'</h2>'
-      +(r.date?'<div class="date">'+esc(r.date)+'</div>':'')+'<div class="meta">'+esc(r.store)+'</div>'
-      +'<span class="count">'+r.products.length+' product links</span></div></a>';
+    return '<a class="reelblock" href="#'+esc(r.id)+'">'+banner(r)+thumbStrip(r)+'</a>';
   }).join('');
   app.innerHTML=
      '<header><div class="logo">'+(S.profilePic?'<img src="'+esc(coverSrc({cover:S.profilePic}))+'" alt="'+esc(S.title)+'">':'L')+'</div><h1>'+esc(S.title)+'</h1>'
@@ -106,7 +113,7 @@ function home(q){
     +(S.instagram?'<a class="ig" href="'+esc(S.instagram)+'" target="_blank" rel="noopener">Follow on Instagram</a>':'')
     +'</header>'
     +'<input class="search" id="q" type="search" placeholder="Search reels or products…" value="'+esc(q)+'">'
-    +(cards?'<div class="grid">'+cards+'</div>':'<div class="empty">No reels match your search.</div>')
+    +(cards?cards:'<div class="empty">No reels match your search.</div>')
     +'<p class="note">Prices and sizes can change quickly — please check on the store page before ordering.<br><a href="#privacy" style="text-decoration:underline">Privacy</a></p>';
   var inp=document.getElementById('q');
   inp.addEventListener('input',function(){var v=inp.value,pos=inp.selectionStart;home(v);var n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)});
@@ -115,6 +122,23 @@ function home(q){
 function prodImg(r,p,i){
   if(p.image)return coverSrc({cover:p.image});
   return (window.PRODUCT_IMAGES&&window.PRODUCT_IMAGES[r.id+'-'+(i+1)])||'';
+}
+
+function banner(r,big){
+  var img=S.heroImage?coverSrc({cover:S.heroImage}):'';
+  return '<div class="banner"><div class="bimg">'
+    +(img?'<img src="'+esc(img)+'" alt="">':'')+'</div>'
+    +'<div class="btxt"><div class="bstore">'+esc(r.store)+'</div>'
+    +'<h2>'+esc(r.title)+'</h2>'
+    +(r.date?'<div class="bdate">'+esc(r.date)+'</div>':'')
+    +'<div><span class="count">'+r.products.length+' product links</span></div>'
+    +'</div></div>';
+}
+function thumbStrip(r){
+  var imgs=r.products.slice(0,5).map(function(p,i){
+    var src=prodImg(r,p,i);return src?'<img loading="lazy" src="'+esc(src)+'" alt="">':'';
+  }).join('');
+  return imgs?'<div class="strip">'+imgs+'</div>':'';
 }
 function prodRow(r,p,i){
   var img=prodImg(r,p,i);
@@ -159,10 +183,7 @@ function detail(r){
   }
   app.innerHTML=
     '<a class="back" href="#">← All reels</a>'
-    +(r.cover?'<img class="hero" src="'+esc(coverSrc(r))+'" alt="">':'')
-    +'<h1 class="dtitle">'+esc(r.title)+'</h1>'
-    +'<div class="meta">'+esc(r.store)+' · '+r.products.length+' products</div>'
-    +(r.date?'<div><span class="datepill">'+esc(r.date)+'</span></div>':'')
+    +banner(r,true)
     +'<div class="actions">'
     +(r.reelUrl?'<a class="btn red" href="'+esc(r.reelUrl)+'" target="_blank" rel="noopener">Watch the reel</a>':'')
     +'<button class="btn" id="share">Copy link to this reel</button></div>'
