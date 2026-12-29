@@ -18,7 +18,7 @@ window.SITE = {
   // your Google Sheet, e.g. "https://script.google.com/macros/s/.../exec"
   // (setup in google-apps-script.gs). Leave empty and emails are only
   // saved on the visitor's phone, not sent anywhere.
-  emailEndpoint: "",
+  emailEndpoint: "https://script.google.com/macros/s/AKfycbwAddsy63OPchRAeaPOoKQ5YwASQAE8xt0Zt26OqRRpSxNIZVUrNe2ixvaWzf_b7CC0Sg/exec",
   emailHeadline: "Unlock all product links",
   emailText: "Enter your email to see every link from this reel — plus get the best deals first.",
 
